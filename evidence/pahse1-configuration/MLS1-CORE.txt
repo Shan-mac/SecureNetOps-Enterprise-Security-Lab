@@ -1,0 +1,329 @@
+MLS1-CORE#show running-config 
+Building configuration...
+
+Current configuration : 7079 bytes
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname MLS1-CORE
+!
+!
+no profinet
+enable secret 5 $1$mERr$DS9jTnoO2PEoxtPmIXaGN.
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+username netadmin privilege 15 secret 5 $1$mERr$SkmYgyKSnpFAVAIOyM2pf.
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip domain-name securenetops.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ description TRUNK_TO_SW1-DEPT
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ description TRUNK_TO_SW2-SERVER-GUEST
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/4
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/5
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/6
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/7
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/8
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/9
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/10
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/11
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/13
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ description UNUSED_DISABLED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description UNUSED_DISABLED
+ no switchport
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description GATEWAY-ADMIN
+ mac-address 0001.6422.6901
+ ip address 192.168.10.1 255.255.255.0
+ ip helper-address 192.168.60.10
+!
+interface Vlan20
+ description GATEWAY-IT
+ mac-address 0001.6422.6902
+ ip address 192.168.20.1 255.255.255.0
+ ip helper-address 192.168.60.10
+!
+interface Vlan30
+ description GATEWAY-FINANCE
+ mac-address 0001.6422.6903
+ ip address 192.168.30.1 255.255.255.0
+ ip helper-address 192.168.60.10
+!
+interface Vlan40
+ description GATEWAY-HR
+ mac-address 0001.6422.6904
+ ip address 192.168.40.1 255.255.255.0
+ ip helper-address 192.168.60.10
+!
+interface Vlan50
+ description GATEWAY-GUEST
+ mac-address 0001.6422.6905
+ ip address 192.168.50.1 255.255.255.0
+ ip helper-address 192.168.60.10
+!
+interface Vlan60
+ description GATEWAY-SERVER
+ mac-address 0001.6422.6906
+ ip address 192.168.60.1 255.255.255.0
+!
+interface Vlan99
+ description GATEWAY-MANAGEMENT
+ mac-address 0001.6422.6907
+ ip address 192.168.99.1 255.255.255.0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.0.0.1 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended GUEST_ISOLATION
+ remark ALLOW_DHCP_FOR_GUEST_CLIENTS
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW_DNS_TO_COMPANY_DNS_SERVER
+ permit udp 192.168.50.0 0.0.0.255 host 192.168.60.10 eq domain
+ permit tcp 192.168.50.0 0.0.0.255 host 192.168.60.10 eq domain
+ remark ALLOW_GUEST_TO_PING_OWN_GATEWAY
+ permit icmp 192.168.50.0 0.0.0.255 host 192.168.50.1 echo
+ remark BLOCK_ALL_OTHER_INTERNAL_NETWORK_ACCESS
+ deny ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255
+ remark ALLOW_INTERNET_ACCESS
+ permit ip 192.168.50.0 0.0.0.255 any
+ip access-list extended FINANCE_POLICY
+ remark ALLOW_DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW_DNS
+ permit udp 192.168.30.0 0.0.0.255 host 192.168.60.10 eq domain
+ permit tcp 192.168.30.0 0.0.0.255 host 192.168.60.10 eq domain
+ remark ALLOW_WEB_PORTAL
+ permit tcp 192.168.30.0 0.0.0.255 host 192.168.60.10 eq www
+ permit tcp 192.168.30.0 0.0.0.255 host 192.168.60.10 eq 443
+ remark BLOCK_INTERNAL_NETWORKS
+ remark ALLOW_INTERNET
+ remark ALLOW_OWN_GATEWAY_PING
+ permit icmp 192.168.30.0 0.0.0.255 host 192.168.30.1 echo
+ remark ALLOW_ICMP_REPLY_TO_ADMIN
+ permit icmp 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255 echo-reply
+ remark ALLOW_ICMP_REPLY_TO_IT
+ permit icmp 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255 echo-reply
+ deny ip 192.168.30.0 0.0.0.255 192.168.0.0 0.0.255.255
+ permit ip 192.168.30.0 0.0.0.255 any
+ip access-list extended HR_POLICY
+ remark ALLOW_DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW_DNS
+ permit udp 192.168.40.0 0.0.0.255 host 192.168.60.10 eq domain
+ permit tcp 192.168.40.0 0.0.0.255 host 192.168.60.10 eq domain
+ remark ALLOW_COMPANY_WEB_PORTAL
+ permit tcp 192.168.40.0 0.0.0.255 host 192.168.60.10 eq www
+ permit tcp 192.168.40.0 0.0.0.255 host 192.168.60.10 eq 443
+ remark ALLOW_OWN_GATEWAY
+ permit icmp 192.168.40.0 0.0.0.255 host 192.168.40.1 echo
+ remark BLOCK_INTERNAL_NETWORKS
+ remark ALLOW_INERNET
+ remark ALLOW_ICMP_REPLY_TO_ADMIN
+ permit icmp 192.168.40.0 0.0.0.255 192.168.10.0 0.0.0.255 echo-reply
+ remark ALLOW_ICMP_REPLY_TO_IT
+ permit icmp 192.168.40.0 0.0.0.255 192.168.20.0 0.0.0.255 echo-reply
+ deny ip 192.168.40.0 0.0.0.255 192.168.0.0 0.0.255.255
+ remark ALLOW_INTERNET
+ permit ip 192.168.40.0 0.0.0.255 any
+ip access-list standard MGMT_SSH_ONLY
+ permit 192.168.99.0 0.0.0.255
+ deny any
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class MGMT_SSH_ONLY in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
+
+
+MLS1-CORE#
