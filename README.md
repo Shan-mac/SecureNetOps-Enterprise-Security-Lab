@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SecureNetOps: Enterprise Network and Security Monitoring Lab
 
 ## Project Overview
@@ -321,3 +322,7 @@ South Eastern University of Sri Lanka
 ---
 
 
+=======
+# SecureNetOps-Enterprise-Security-Lab
+Enterprise network design, Linux server hardening, traffic analysis, Suricata IDS monitoring, and incident-response lab.
+>>>>>>> a602a93cb40b9f904cc8184cc259305ced516dde
